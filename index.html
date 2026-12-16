@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arumugapandi S | Cybersecurity Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,"Segoe UI",Arial,sans-serif;
+background:#120817;
+color:#f7eaf0;
+line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+.container{width:94%;max-width:1450px;margin:auto}
+
+/* Background */
+body{
+background:
+radial-gradient(ellipse at 15% 5%,#492747 0,transparent 40%),
+radial-gradient(ellipse at 90% 30%,#30143e 0,transparent 40%),
+#120817;
+}
+header{
+position:sticky;top:0;z-index:100;
+background:rgba(22,10,28,.88);
+backdrop-filter:blur(18px);
+border-bottom:1px solid #4b3154;
+}
+nav{
+height:72px;
+display:flex;
+justify-content:flex-end;
+align-items:center;
+}
+nav ul{
+display:flex;gap:28px;list-style:none;
+}
+nav a{color:#ead8e8;font-size:15px}
+nav a:hover{color:#e8a9cf}
+
+/* Hero */
+.hero{
+margin:14px auto 55px;
+padding:55px 45px 45px;
+border:1px solid #68466c;
+border-radius:23px;
+background:
+linear-gradient(130deg,rgba(112,65,111,.45),
+rgba(42,22,54,.75));
+box-shadow:0 15px 60px #0004;
+position:relative;
+overflow:hidden;
+}
+.hero:before{
+content:"";
+position:absolute;inset:0;
+background-image:
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:30px 30px;
+pointer-events:none;
+}
+.hero-content{position:relative}
+.eyebrow{
+display:flex;gap:8px;flex-wrap:wrap;
+margin-bottom:22px;
+}
+.pill{
+padding:3px 10px;
+border:1px solid #927091;
+border-radius:20px;
+font-size:12px;color:#ead7e7;
+}
+.hero h1{
+font-size:clamp(38px,6vw,70px);
+line-height:1.15;
+letter-spacing:-2px;
+margin-bottom:15px;
+}
+.hero h1 span{
+background:linear-gradient(90deg,#f9d9ce,#dba2c8);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+.hero p{
+max-width:760px;
+color:#d4bdce;
+font-size:16px;
+}
+.actions{
+display:flex;gap:12px;flex-wrap:wrap;
+margin:25px 0;
+}
+.btn{
+padding:10px 17px;
+border:1px solid #805c7f;
+border-radius:11px;
+font-size:14px;
+display:inline-block;
+transition:.3s;
+}
+.btn.primary{
+background:linear-gradient(100deg,#c78eae,#f0c8c4);
+color:#281329;
+border:none;font-weight:bold;
+}
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 25px #0004;
+}
+.tech{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tech span{
+background:#654967;
+border:1px solid #936d91;
+padding:3px 10px;
+border-radius:20px;
+font-size:12px;
+}
+
+/* Stats */
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;margin-top:30px;
+}
+.stat{
+background:rgba(255,255,255,.09);
+border:1px solid #785879;
+border-radius:14px;
+padding:14px 18px;
+}
+.stat strong{display:block;font-size:19px}
+.stat small{color:#d2b6ca}
+
+/* Sections */
+section{padding:30px 0 65px}
+.section-title{
+font-size:25px;
+margin-bottom:18px;
+color:#f7e5dc;
+}
+.section-sub{color:#c4a9c2;margin-bottom:25px}
+
+/* Cards */
+.projects{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+.card{
+background:linear-gradient(145deg,#2c153f,#20102f);
+border:1px solid #67477a;
+border-radius:16px;
+padding:17px;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-6px);
+border-color:#d69dc7;
+box-shadow:0 15px 35px #0005;
+}
+.project-img{
+width:100%;
+height:190px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:15px;
+background:#301c40;
+}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14px;color:#cfb8cc}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.tags span{
+background:#654766;
+color:#f2dce9;
+border-radius:20px;
+padding:3px 9px;
+font-size:11px;
+}
+
+/* About & skills */
+.two-col{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+.panel{
+background:#291638;
+border:1px solid #63476f;
+border-radius:15px;
+padding:25px;
+}
+.panel h3{color:#e8b5d0;margin-bottom:12px}
+.panel p,.panel li{color:#d0b9cf;font-size:14px}
+.panel ul{padding-left:20px}
+.skill-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+.skill{
+background:#281638;
+padding:20px;
+border:1px solid #62456d;
+border-radius:13px;
+}
+.skill h3{color:#e8b5d0;font-size:16px}
+.skill p{color:#cfb8cc;font-size:13px;margin-top:8px}
+
+/* Experience */
+.timeline{display:grid;gap:18px}
+.date{color:#e5aacf;font-size:13px}
+.timeline .panel{border-left:3px solid #cf91bb}
+
+/* Contact */
+.contact{text-align:center}
+.contact a{color:#f1c4df}
+.contact p{color:#d1b8ce;margin:10px}
+footer{
+border-top:1px solid #523858;
+text-align:center;padding:25px;
+color:#bfa6bd;font-size:13px;
+}
+
+@media(max-width:950px){
+.projects{grid-template-columns:repeat(2,1fr)}
+.skill-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+nav{height:auto;padding:16px 0;justify-content:center}
+nav ul{gap:12px;flex-wrap:wrap;justify-content:center}
+nav a{font-size:12px}
+.hero{padding:35px 22px}
+.hero h1{letter-spacing:-1px}
+.stats{grid-template-columns:1fr}
+.projects,.two-col,.skill-grid{grid-template-columns:1fr}
+.project-img{height:200px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main class="container">
+
+<!-- HERO -->
+<div class="hero" id="home">
+<div class="hero-content">
+
+<div class="eyebrow">
+<span class="pill">Cybersecurity-focused</span>
+<span class="pill">DevOps</span>
+<span class="pill">Python · Linux · AWS</span>
+</div>
+
+<h1>Arumugapandi S — <span>Cybersecurity & DevOps</span></h1>
+
+<p>
+I build security-focused applications, explore vulnerabilities,
+and develop practical solutions in cybersecurity and IT infrastructure.
+Strong foundation in networking, Linux, Python, cloud fundamentals,
+and ethical hacking.
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#projects">View Projects →</a>
+<a class="btn" href="#contact">Contact Me</a>
+<a class="btn"
+href="https://www.linkedin.com/in/arumugapandi-s"
+target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+</div>
+
+<div class="tech">
+<span>Python</span>
+<span>Nmap</span>
+<span>Burp Suite</span>
+<span>Wireshark</span>
+<span>Linux</span>
+<span>AWS</span>
+<span>Docker</span>
+<span>Kubernetes</span>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong>05 Projects</strong>
+<small>Featured technical builds</small>
+</div>
+<div class="stat">
+<strong>02 Experiences</strong>
+<small>Internship & training</small>
+</div>
+<div class="stat">
+<strong>Chennai, India</strong>
+<small>Open to opportunities</small>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2 class="section-title">Featured Projects</h2>
+
+<div class="projects">
+
+<div class="card">
+<img class="project-img"
+src="https://placehold.co/700x400/261338/e8b5d0?text=Vulnerability+Scanner"
+alt="Vulnerability Scanner">
+<h3>Automated Vulnerability Scanner</h3>
+<p>Python-based application to scan common web vulnerabilities and automatically generate security reports.</p>
+<div class="tags"><span>Python</span><span>Web Security</span><span>HTTP Requests</span></div>
+</div>
+
+<div class="card">
+<img class="project-img"
+src="https://placehold.co/700x400/261338/e8b5d0?text=Data+Breach+Monitor"
+alt="Data Breach Monitor">
+<h3>Data Breach Monitor</h3>
+<p>Application that checks email addresses or domains against reported data breaches and presents findings.</p>
+<div class="tags"><span>Python</span><span>API Integration</span><span>JSON</span></div>
+</div>
+
+<div class="card">
+<img class="project-img"
+src="https://placehold.co/700x400/261338/e8b5d0?text=Healthcare+Network"
+alt="Secure Healthcare Network">
+<h3>Secure Healthcare Network</h3>
+<p>Designed a hospital network with VLAN segmentation, IP addressing, routing, and ACL access control.</p>
+<div class="tags"><span>Packet Tracer</span><span>VLAN</span><span>ACL</span></div>
+</div>
+
+<div class="card">
+<img class="project-img"
+src="https://placehold.co/700x400/261338/e8b5d0?text=Forest+Observation+AI"
+alt="Forest Observation AI">
+<h3>Vision-Based Forest Observation</h3>
+<p>AI-based forest monitoring and environmental change detection using computer vision and image processing.</p>
+<div class="tags"><span>Python</span><span>OpenCV</span><span>Machine Learning</span></div>
+</div>
+
+<div class="card">
+<img class="project-img"
+src="https://placehold.co/700x400/261338/e8b5d0?text=Solar+Tracking"
+alt="Solar Tracking Project">
+<h3>Sun Tracking Solar Panel</h3>
+<p>Automatic solar tracking system using light sensors and motors to turn a solar panel toward sunlight.</p>
+<div class="tags"><span>Arduino</span><span>LDR</span><span>Embedded C</span></div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<div class="panel">
+<p>
+I am an Electronics and Communication Engineering graduate
+with an interest in Cybersecurity, Ethical Hacking, Network
+Security, and DevOps. I have hands-on training in vulnerability
+assessment, networking, Linux administration, and cloud fundamentals.
+My goal is to identify security weaknesses, improve system protection,
+and contribute to reliable IT infrastructure.
+</p>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2 class="section-title">Technical Skills</h2>
+<div class="skill-grid">
+
+<div class="skill"><h3>Cybersecurity</h3><p>VAPT, Ethical Hacking, Network Security, OWASP Top 10</p></div>
+<div class="skill"><h3>Security Tools</h3><p>Nmap, Burp Suite, Wireshark, OWASP ZAP, Metasploit</p></div>
+<div class="skill"><h3>Networking & OS</h3><p>TCP/IP, DNS, Firewalls, VPN, Kali Linux, Ubuntu, Windows</p></div>
+<div class="skill"><h3>Programming</h3><p>Python, Shell Scripting, Git, GitHub</p></div>
+<div class="skill"><h3>DevOps</h3><p>Docker, Kubernetes, Jenkins, CI/CD</p></div>
+<div class="skill"><h3>Cloud & Monitoring</h3><p>AWS EC2, S3, IAM, SIEM Basics, Log Analysis, Incident Response</p></div>
+
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<h2 class="section-title">Experience & Training</h2>
+<div class="timeline">
+
+<div class="panel">
+<div class="date">June 2026 – October 2026</div>
+<h3>Cybersecurity Trainee — Pumo Technovation</h3>
+<p>Training in cybersecurity fundamentals, networking, ethical hacking, cyber threats, and Python-based security basics. Cybersecurity certification earned in November 2026.</p>
+</div>
+
+<div class="panel">
+<div class="date">July 2025 – July 2025</div>
+<h3>Hardware and Networking Intern — Frontier Lifeline Hospital</h3>
+<p>Practical exposure to computer hardware, networking, OS installation and configuration, troubleshooting, network maintenance, and IT support.</p>
+</div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<h2 class="section-title">Education</h2>
+<div class="two-col">
+
+<div class="panel">
+<h3>B.E. Electronics and Communication Engineering</h3>
+<p>Chettinad College of Engineering & Technology, Karur</p>
+<p>2022 – 2026 | CGPA: 7.2</p>
+</div>
+
+<div class="panel">
+<h3>Higher Secondary Certificate</h3>
+<p>Cheran Matriculation Higher Secondary School, Karur</p>
+<p>2022 | 70%</p>
+</div>
+
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section>
+<h2 class="section-title">Certifications & Workshops</h2>
+<div class="panel">
+<ul style="padding-left:20px;color:#cfb8cc">
+<li>VLSI Level 1 – VLSI & System Verilog Online Certification</li>
+<li>Embedded IoT Workshop – IEEE Student Chapter, Coimbatore</li>
+<li>IBM SkillsBuild – Artificial Intelligence Fundamentals (March 2025)</li>
+<li>CAD Modeling Workshop – KIT, Coimbatore</li>
+</ul>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="contact">
+<h2 class="section-title">Let's Connect</h2>
+<p>Open to entry-level Cybersecurity, IT and DevOps opportunities.</p>
+<p>Email: <a href="mailto:sapandi172@gmail.com">sapandi172@gmail.com</a></p>
+<p>Phone: <a href="tel:+916381634497">+91 63816 34497</a></p>
+<p>Location: Chennai, Tamil Nadu, India</p>
+
+<div class="actions" style="justify-content:center">
+<a class="btn primary" href="mailto:sapandi172@gmail.com">Email Me</a>
+<a class="btn" href="https://www.linkedin.com/in/arumugapandi-s" target="_blank" rel="noopener noreferrer">Visit My LinkedIn ↗</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 Arumugapandi S | Cybersecurity & DevOps Portfolio
+</footer>
+
+</body>
+</html>
